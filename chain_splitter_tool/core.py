@@ -1,7 +1,6 @@
 """chain_splitter_tool.core
 
-Core logic for splitting a joint chain (maya.cmds only).
-No UI code here.
+Core logic for splitting a joint chain
 """
 from __future__ import annotations
 

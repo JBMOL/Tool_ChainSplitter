@@ -17,7 +17,7 @@ Usage from Maya (Script Editor / Shelf):
 ---------------------------------------
 import importlib.util, sys
 
-p = r"E:/00_Programas/AutodeskMaya/Maya2026/Tools/00_Tools/2026/Tool_ChainSplitter/ChainSplitter_Launcher.py"
+p = r"Toolkit/HoldFetch_Launcher.py"  # Update to your actual path
 
 spec = importlib.util.spec_from_file_location("ChainSplitter_Launcher", p)
 mod = importlib.util.module_from_spec(spec)
@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import os
 import sys
+import importlib
 
 
 def _ensure_package_on_syspath():
@@ -42,6 +43,13 @@ def _ensure_package_on_syspath():
 
 def launch():
     _ensure_package_on_syspath()
+
+    package_name = "chain_splitter_tool"
+
+    for module_name in list(sys.modules):
+        if module_name.startswith(package_name):
+            importlib.reload(sys.modules[module_name])
+
     from chain_splitter_tool import launcher as pkg_launcher
     return pkg_launcher.launch()
 
