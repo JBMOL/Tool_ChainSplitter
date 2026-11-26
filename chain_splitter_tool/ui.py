@@ -12,6 +12,7 @@ from .constants import (
     TOOL_AUTHOR,
     WINDOW_NAME,
     DIV_SLIDER_NAME,
+    TOOL_NAME,
 )
 
 from .state import UIState, new_state
@@ -28,22 +29,16 @@ def create_ui(state: UIState | None = None):
     window = cmds.window(
         WINDOW_NAME,
         title=f"Chain Splitter V{TOOL_VERSION}",
-        widthHeight=(400, 780),
+        widthHeight=(400, 500),
         sizeable=False
     )
 
     cmds.columnLayout(adjustableColumn=True)
 
     cmds.text(
-        label=f"{TOOL_AUTHOR}",
-        align='center',
-        font="smallPlainLabelFont"
-    )
-
-    cmds.text(
-        label=f"v{TOOL_VERSION} | {TOOL_DATE}",
-        align='center',
-        font="smallPlainLabelFont"
+        label=f"~{TOOL_NAME}~",
+        annotation=f"{TOOL_AUTHOR} | {TOOL_DATE}",
+        font="boldLabelFont"
     )
 
 
